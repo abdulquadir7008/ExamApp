@@ -1,0 +1,7 @@
+vendor/
+.git/
+var/
+.idea/
+*.log
+*.cache
+.DS_Store

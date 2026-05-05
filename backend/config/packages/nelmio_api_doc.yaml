@@ -1,0 +1,13 @@
+nelmio_api_doc:
+    documentation:
+        info:
+            title: Exam Management API
+            description: API for managing exams and student attempts.
+            version: 1.0.0
+        servers:
+            - url: http://localhost:8080
+              description: Local Docker backend
+    areas:
+        default:
+            path_patterns:
+                - ^/api

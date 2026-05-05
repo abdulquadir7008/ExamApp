@@ -145,6 +145,6 @@ The application seeds the following data on startup:
 |------|-------------|----------|
 | PHP Fundamentals Assessment | 3 | 30 min |
 | Symfony Advanced Patterns — Módulo 2 | 5 | None |
-| React & TypeScript: 日本語テスト | 2 | 60 min |
+| React & TypeScript: | 2 | 60 min |
 
 `student_1` has one completed attempt on exam 1 and one in-progress attempt on exam 2.

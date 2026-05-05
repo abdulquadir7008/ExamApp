@@ -1,0 +1,62 @@
+version: '3.9'
+
+services:
+  # PostgreSQL 16 — primary data store
+  db:
+    image: postgres:16-alpine
+    container_name: exam_db
+    environment:
+      POSTGRES_DB: exam_system
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: StrongPass@123
+    volumes:
+      - ./docker/db/data:/var/lib/postgresql/data
+      - ./docker/init-test-db.sql:/docker-entrypoint-initdb.d/init-test-db.sql
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d exam_system"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # Symfony 7 PHP API
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: exam_api
+    environment:
+      DATABASE_URL: "postgresql://postgres:StrongPass%40123@db:5432/exam_system?serverVersion=16&charset=utf8"
+      APP_ENV: dev
+      APP_SECRET: "a_secure_secret_for_exam_app_2024"
+      APP_DEBUG: "1"
+    ports:
+      - "8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./backend:/app
+      - backend_vendor:/app/vendor
+    command: >
+      sh -c "
+        php bin/console doctrine:migrations:migrate --no-interaction &&
+        php -S 0.0.0.0:8080 -t public/ -d display_errors=1
+      "
+
+  # React 18 + TypeScript Frontend
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        REACT_APP_API_URL: "http://localhost:8080"
+    container_name: exam_frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - api
+
+volumes:
+  backend_vendor:

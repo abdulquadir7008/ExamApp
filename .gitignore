@@ -1,0 +1,52 @@
+# Backend - Symfony
+backend/vendor/
+backend/var/
+backend/.env
+backend/.env.local
+backend/.env.*.local
+backend/public/bundles/
+backend/.php-cs-fixer.cache
+backend/.phpunit.result.cache
+
+# Backend - Node (if used)
+backend/node_modules/
+backend/npm-debug.log
+
+# Frontend
+frontend/node_modules/
+frontend/build/
+frontend/dist/
+frontend/.env.local
+frontend/.env.*.local
+frontend/coverage/
+frontend/test-results/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+*.sublime-project
+*.sublime-workspace
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Docker
+docker/db/data/
+.docker/
+
+# Misc
+.env.local
+.env.*.local
+*.tmp
+.cache/
